@@ -62,6 +62,14 @@
        over the 50 imputed datasets.
    ====================================================================== */
 
+/*---------------------------------------------------------------------*/
+/* PATHS - edit for your machine (see README, section 6)               */
+/*   root = folder that holds data\ (inputs and outputs) and figures\  */
+/*   Write an apostrophe in a path as %' inside %str(), for example:   */
+/*   %let root = %str(C:\Users\me\Jane Doe%'s files\rebuttal);         */
+/*---------------------------------------------------------------------*/
+%let root = %str(C:\path\to\rebuttal);
+
 /* send automatic plots (Box-Cox, histograms, residual plots) to the temporary WORK folder, not OneDrive */
 ods listing gpath="%sysfunc(pathname(work))";
 
@@ -70,7 +78,7 @@ ods listing gpath="%sysfunc(pathname(work))";
    variable names and types as read by PROC IMPORT. */
 
 proc import
-    datafile="C:\Users\u0149675\OneDrive - KU Leuven\proj-MoodBugs - Boushra Dalile's files\Experiments\WP3\WP3.1\Manuscript\rebuttal\data\metadata.xlsx"
+    datafile="&root\data\metadata.xlsx"
     out= metadata
     dbms=xlsx
     replace;
@@ -80,7 +88,7 @@ proc contents data=metadata;
 run; 
 
 proc import
-    datafile="C:\Users\u0149675\OneDrive - KU Leuven\proj-MoodBugs - Boushra Dalile's files\Experiments\WP3\WP3.1\Manuscript\rebuttal\data\butyrate_serum_scfas.xlsx"
+    datafile="&root\data\butyrate_serum_scfas.xlsx"
     out= butyrate_serum_scfas
     dbms=xlsx
     replace;
@@ -90,7 +98,7 @@ proc contents data=butyrate_serum_scfas;
 run;
 
 proc import
-    datafile="C:\Users\u0149675\OneDrive - KU Leuven\proj-MoodBugs - Boushra Dalile's files\Experiments\WP3\WP3.1\Manuscript\rebuttal\data\ap1_serum_scfas.xlsx"
+    datafile="&root\data\ap1_serum_scfas.xlsx"
     out= ap1_serum_scfas
     dbms=xlsx
     replace;
@@ -100,7 +108,7 @@ proc contents data=ap1_serum_scfas;
 run;
 
 proc import
-    datafile="C:\Users\u0149675\OneDrive - KU Leuven\proj-MoodBugs - Boushra Dalile's files\Experiments\WP3\WP3.1\Manuscript\rebuttal\data\fiber_serum_scfas.xlsx"
+    datafile="&root\data\fiber_serum_scfas.xlsx"
     out= fiber_serum_scfas
     dbms=xlsx
     replace;
@@ -110,7 +118,7 @@ proc contents data=fiber_serum_scfas;
 run;
 
 proc import
-    datafile="C:\Users\u0149675\OneDrive - KU Leuven\proj-MoodBugs - Boushra Dalile's files\Experiments\WP3\WP3.1\Manuscript\rebuttal\data\microbiota.xlsx"
+    datafile="&root\data\microbiota.xlsx"
     out= microbiota
     dbms=xlsx
     replace;
@@ -386,7 +394,7 @@ run;
 /*---- 8. EXPORT NON-IMPUTED MASTERFILE ----*/
 /* Export the cleaned, NON-imputed data for the complete-case analyses (data_prep_cc.sas) */
 proc export data=masterfile_cl
-    outfile="C:\Users\u0149675\OneDrive - KU Leuven\proj-MoodBugs - Boushra Dalile's files\Experiments\WP3\WP3.1\Manuscript\rebuttal\data\masterfile_raw.xlsx"
+    outfile="&root\data\masterfile_raw.xlsx"
     dbms=xlsx
     replace;
     sheet="raw";
@@ -663,7 +671,7 @@ run;
   Export final masterfile to Excel (input for data_prep.sas)
 -----------------------------------------------------------*/
 proc export data=masterfile_fcs_mean
-    outfile="C:\Users\u0149675\OneDrive - KU Leuven\proj-MoodBugs - Boushra Dalile's files\Experiments\WP3\WP3.1\Manuscript\rebuttal\data\masterfile_imputed.xlsx"
+    outfile="&root\data\masterfile_imputed.xlsx"
     dbms=xlsx
     replace;
     sheet="imputed";

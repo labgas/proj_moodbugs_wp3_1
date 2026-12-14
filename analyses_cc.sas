@@ -21,4 +21,7 @@
 /*=====================================================================*/
 
 %let mode = cc;
-%include "C:\Users\u0149675\OneDrive - KU Leuven\proj-MoodBugs - Boushra Dalile's files\Experiments\WP3\WP3.1\Manuscript\rebuttal\data\analyses.sas";
+/* codedir = folder that holds analyses.sas (this repository); edit  */
+/* for your machine. root is set in analyses.sas itself.            */
+%let codedir = %str(C:\path\to\proj_moodbugs_wp3_1);
+%include "&codedir\analyses.sas";

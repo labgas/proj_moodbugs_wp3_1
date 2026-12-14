@@ -41,19 +41,28 @@
 /*   MODE = imputed (default) or cc. analyses_cc.sas sets MODE = cc    */
 /*   before including this file.                                       */
 /*---------------------------------------------------------------------*/
+/* PATHS - edit for your machine (see README, section 6)               */
+/*   root = folder that holds data\ (inputs and outputs) and figures\  */
+/*   Write an apostrophe in a path as %' inside %str(), for example:   */
+/*   %let root = %str(C:\Users\me\Jane Doe%'s files\rebuttal);         */
+/*---------------------------------------------------------------------*/
+%let root       = %str(C:\path\to\rebuttal);
+/* labgascore = local clone of https://github.com/labgas/LaBGAScore   */
+%let labgascore = %str(C:\path\to\LaBGAScore);
+
 %macro _set_mode;
     %global mode sfx ddir gpath resfile;
     %if not %length(&mode) %then %let mode = imputed;
-    %let ddir = %str(C:\Users\u0149675\OneDrive - KU Leuven\proj-MoodBugs - Boushra Dalile%'s files\Experiments\WP3\WP3.1\Manuscript\rebuttal\data);
+    %let ddir = &root\data;
     /* figures: rebuttal\figures (imputed) and rebuttal\figures\cc (complete case) */
     %if &mode = cc %then %do;
         %let sfx     = _cc;
-        %let gpath   = %str(C:\Users\u0149675\OneDrive - KU Leuven\proj-MoodBugs - Boushra Dalile%'s files\Experiments\WP3\WP3.1\Manuscript\rebuttal\figures\cc);
+        %let gpath   = &root\figures\cc;
         %let resfile = results_cc;
     %end;
     %else %do;
         %let sfx     = ;
-        %let gpath   = %str(C:\Users\u0149675\OneDrive - KU Leuven\proj-MoodBugs - Boushra Dalile%'s files\Experiments\WP3\WP3.1\Manuscript\rebuttal\figures);
+        %let gpath   = &root\figures;
         %let resfile = results_all;
     %end;
     %put NOTE: analyses.sas running in MODE=&mode (input suffix "&sfx", results -> &resfile..xlsx);
@@ -61,9 +70,8 @@
 %global mode;
 %_set_mode;
 
-/* helper macros: partial eta-squared (%mixed_effectsize) and PROCESS */
-%include "C:\Users\u0149675\OneDrive - KU Leuven\proj-MoodBugs - Boushra Dalile's files\Experiments\WP3\WP3.1\Gitlab\moodbugs\SAS\mixed_effectsize.sas";
-%include "C:\process\process.sas";
+/* helper macro: partial eta-squared (%mixed_effectsize), from LaBGAScore */
+%include "&labgascore\stats_tools\sas_macros\mixed_effectsize.sas";
 
 /* send automatic plots (Box-Cox, histograms, residual plots) to the temporary WORK folder, not OneDrive */
 ods listing gpath="%sysfunc(pathname(work))";

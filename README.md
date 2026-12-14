@@ -5,6 +5,7 @@
 **Author:** Annalena Fuchs, KU Leuven — Laboratory for Brain-Gut Axis Studies (LaBGAS)
 **Software:** SAS 9.4 (`PROC MI`, `PROC MIXED`, `PROC MULTTEST`, `PROC TRANSREG`, `PROC STDIZE`,
 `PROC SGPLOT`, ODS RTF)
+**Data:** not included in this repository — see [§8](#8-data-availability). **License and citation:** see [§9](#9-license-and-citation).
 
 All analyses pool three cohorts of healthy men:
 
@@ -72,7 +73,7 @@ pipeline is the sensitivity analysis reported in the supplement.
 
 ## 2. Scripts
 
-### `imputation.sas` (670 lines)
+### `imputation.sas` (678 lines)
 
 Builds one participant-level (wide) masterfile from the three cohorts, then imputes.
 
@@ -100,7 +101,7 @@ Key decisions implemented in the code:
 - Serum samples 5–12 do not exist in cohort A; their imputed values are reset to missing.
 - The 50 imputations are combined by taking the per-participant **mean** across datasets.
 
-### `data_prep.sas` (1,166 lines) and `data_prep_cc.sas` (1,205 lines)
+### `data_prep.sas` (1,174 lines) and `data_prep_cc.sas` (1,213 lines)
 
 Turn the masterfile into analysis-ready variables. `data_prep_cc.sas` is the same script reading
 `masterfile_raw.xlsx` and writing `*_cc.xlsx`.
@@ -135,7 +136,7 @@ Processing steps, in order:
 9. **MAST file:** 11 participants with vasovagal reactions are removed
    (`ppNrs` 305, 316, 319, 338, 343, 344, 346, 349, 352, 360, 374). The CAR file keeps everyone.
 
-### `analyses.sas` (2,004 lines) — the main analysis script
+### `analyses.sas` (2,012 lines) — the main analysis script
 
 Runs in one of two modes. `%let mode = cc` (set by `analyses_cc.sas`) switches the input suffix to
 `_cc`, the results file to `results_cc.xlsx` and the figure folder to `figures\cc`; the default mode
@@ -146,7 +147,7 @@ Section order:
 
 | Section | Content |
 |---|---|
-| 0 | Settings: `MODE`, `&ddir`, `&gpath`, `&sfx`, `&resfile`; `%include` of the two helper files |
+| 0 | Settings: paths (`&root`, `&labgascore`), `MODE`, `&ddir`, `&gpath`, `&sfx`, `&resfile`; `%include` of `%mixed_effectsize` |
 | 1 | Import of the four `bc_*` analysis files |
 | 2 | Exploratory correlations (listing only), then the correlation analysis behind Figure 2 |
 | 3 | Cohort effects: one-way ANOVA with Tukey post hoc tests (listing only) |
@@ -162,11 +163,11 @@ Section 5 also contains a block headed `INTERNAL COMPARISON ONLY: ORIGINAL (PUBL
 SPECIFICATION`, which re-runs the propionate models the way they were specified in the original
 submission. It is for checking the effect of the re-specification and is not reported.
 
-### `analyses_cc.sas` (24 lines)
+### `analyses_cc.sas` (27 lines)
 
-A wrapper: sets `%let mode = cc` and `%include`s `analyses.sas`. Nothing else.
+A wrapper: sets `%let mode = cc` and `%include`s `analyses.sas` from `&codedir`. Nothing else.
 
-### `report_tables.sas` / `report_tables_cc.sas` (279 lines each)
+### `report_tables.sas` / `report_tables_cc.sas` (285 lines each)
 
 Build the supplementary tables from `results_all.xlsx` / `results_cc.xlsx` and write them to Word
 via ODS RTF. Output files are named `*_SASdraft.docx` so a run can never overwrite the hand-edited
@@ -196,10 +197,10 @@ Repeated-measures models use an unstructured within-participant covariance
 
 | Macro | Line | Purpose |
 |---|---|---|
-| `%long_mod` | 578 | Repeated-measures model, **continuous** predictor |
-| `%cs_mod` | 628 | Cross-sectional model, continuous predictor |
-| `%long_bin` | 1234 | Repeated-measures model, **categorical** predictor |
-| `%cs_bin` | 1283 | Cross-sectional model, categorical predictor |
+| `%long_mod` | 586 | Repeated-measures model, **continuous** predictor |
+| `%cs_mod` | 636 | Cross-sectional model, continuous predictor |
+| `%long_bin` | 1242 | Repeated-measures model, **categorical** predictor |
+| `%cs_bin` | 1291 | Cross-sectional model, categorical predictor |
 
 `%long_mod(data=, dv=, pred=, cov=, out=, label=, levels=-2 -1 0 1 2)`
 Fits `dv = cov + Snum + pred + Snum*pred`. One `lsmeans Snum / at pred = <value>` statement per
@@ -223,10 +224,10 @@ compute partial η² via `%mixed_effectsize`, and append their results through `
 
 | Macro | Line | Purpose |
 |---|---|---|
-| `%cs_outcome` | 1159 | All 13 SCFA/fiber models for one cross-sectional outcome |
-| `%bact_outcome` | 1548 | All genus models for one outcome, both FDR families |
-| `%alpha_outcome` | 1693 | Alpha diversity (3 metrics) + enterotype for one outcome |
-| `%add_bact` / `%add_alpha` / `%add_load` | 1506 / 1660 / 1862 | Merge participant-level predictors onto the long outcome datasets |
+| `%cs_outcome` | 1167 | All 13 SCFA/fiber models for one cross-sectional outcome |
+| `%bact_outcome` | 1556 | All genus models for one outcome, both FDR families |
+| `%alpha_outcome` | 1701 | Alpha diversity (3 metrics) + enterotype for one outcome |
+| `%add_bact` / `%add_alpha` / `%add_load` | 1514 / 1668 / 1870 | Merge participant-level predictors onto the long outcome datasets |
 
 `%bact_outcome(data=, dv=, tag=, lab=, kind=)` picks `%long_mod`/`%long_bin` for `kind=long` and
 `%cs_mod`/`%cs_bin` for `kind=cs`, then runs:
@@ -240,9 +241,9 @@ compute partial η² via `%mixed_effectsize`, and append their results through `
 
 | Macro | Line | Purpose |
 |---|---|---|
-| `%pcorr` | 238 | One correlation panel, unadjusted or partial |
-| `%hm` | 292 | Heatmap of a panel |
-| `%corr_set` | 332 | Both panels + labels + Holm + export |
+| `%pcorr` | 246 | One correlation panel, unadjusted or partial |
+| `%hm` | 300 | Heatmap of a panel |
+| `%corr_set` | 340 | Both panels + labels + Holm + export |
 
 `%corr_set(partial=0)` produces the unadjusted Pearson correlations of **Figure 2**;
 `%corr_set(partial=1)` produces the partial correlations reported in the supplement, adjusted for
@@ -258,9 +259,9 @@ uncorrected p; the exported tables carry Holm correction within each SCFA over t
 
 | Macro | Line | Purpose |
 |---|---|---|
-| `%fdr` | 744 | Multiple-testing correction over a family of models |
-| `%collect` | 795 | Append one model's results to `RESULTS_ALL` |
-| `%ent_lsm` | 1920 | Adjusted means per enterotype |
+| `%fdr` | 752 | Multiple-testing correction over a family of models |
+| `%collect` | 803 | Append one model's results to `RESULTS_ALL` |
+| `%ent_lsm` | 1928 | Adjusted means per enterotype |
 
 `%fdr(name=, sets=)` stacks the `t3_*` datasets of a family, deletes the time, cohort and covariate
 rows so that only the predictor main effect (and `Snum*predictor` in repeated models) remains, and
@@ -276,8 +277,8 @@ reproduce the intended order.
 
 ### Graph macros
 
-`%graph_long` (674) plots LS means ± 1 SE per timepoint at −2 SD / mean / +2 SD;
-`%graph_bin` (1330) does the same with one line per detection group; `%graph_ent` (1715) one line per
+`%graph_long` (682) plots LS means ± 1 SE per timepoint at −2 SD / mean / +2 SD;
+`%graph_bin` (1338) does the same with one line per detection group; `%graph_ent` (1723) one line per
 enterotype. All write EMF at 500 DPI to `&gpath` and reset `ods listing gpath` to WORK afterwards, so
 that stray plots never land in OneDrive.
 
@@ -340,6 +341,9 @@ exported results their `family`, `p_fdr` and `p_holm` are missing.
 
 ## 6. Running the code
 
+The data are not in this repository (see §8). With access to them:
+
+0. Set the paths at the top of each script (see **Paths** below).
 1. `imputation.sas`
 2. `data_prep.sas`, then `data_prep_cc.sas`
 3. `analyses.sas` — then **start a fresh SAS session** and run `analyses_cc.sas`
@@ -350,28 +354,31 @@ Close `results_all.xlsx` in Excel before step 4, or the script will abort by des
 
 ### External dependencies
 
-`analyses.sas` includes two files from outside this folder:
-
-```
-...\WP3.1\Gitlab\moodbugs\SAS\mixed_effectsize.sas    (%mixed_effectsize)
-C:\process\process.sas                                 (PROCESS macro)
-```
+- **SAS 9.4 with SAS/STAT.**
+- **`%mixed_effectsize`** from LaBGAScore
+  ([`stats_tools/sas_macros/mixed_effectsize.sas`](https://github.com/labgas/LaBGAScore/tree/main/stats_tools/sas_macros)),
+  `%include`d by `analyses.sas` from `&labgascore`. Clone
+  [labgas/LaBGAScore](https://github.com/labgas/LaBGAScore) and point `&labgascore` at the clone.
+  The results were produced with the version at LaBGAScore commit `521a91e` (2 September 2026);
+  `git checkout 521a91e -- stats_tools/sas_macros` restores exactly that version. LaBGAScore is
+  licensed under GPL-3.0 and is not included here.
 
 ### Paths
 
-Every script hard-codes absolute paths to the data folder:
+All paths are set at the top of the scripts; nothing further down needs editing.
 
-| Script | Macro variable | Line |
+| Script | Macro variable | Points at |
 |---|---|---|
-| `analyses.sas` | `&ddir`, `&gpath` | 47, 51, 56 |
-| `analyses_cc.sas` | `%include` of `analyses.sas` | 24 |
-| `data_prep.sas` / `_cc` | `PROC IMPORT` / `PROC EXPORT` paths | throughout |
-| `imputation.sas` | `PROC IMPORT` / `PROC EXPORT` paths | throughout |
-| `report_tables.sas` / `_cc` | `&dir` (data read from `&dir\data\`) | 21 |
+| `imputation.sas`, `data_prep.sas`, `data_prep_cc.sas`, `analyses.sas`, `report_tables.sas`, `report_tables_cc.sas` | `&root` | the folder that holds `data\` (all input and output `.xlsx` files) and `figures\` (`figures\cc\` for the complete-case run); the Word drafts from `report_tables*.sas` are written to `&root` itself |
+| `analyses.sas` | `&labgascore` | a local clone of LaBGAScore |
+| `analyses_cc.sas` | `&codedir` | the folder that holds `analyses.sas` (this repository) |
 
-All of these point at `...\Manuscript\rebuttal\data`, which is where the scripts and data live.
-On another machine, these paths are the only thing that needs changing — the folder must be called
-`data`, or every path above has to be edited.
+`analyses.sas` derives `&ddir` (`&root\data`) and `&gpath` (`&root\figures` or `&root\figures\cc`)
+from `&root`. The scripts themselves can live anywhere; the data folder must be called `data`.
+
+If a path contains an apostrophe, write it as `%'` inside `%str()`, e.g.
+`%let root = %str(C:\Users\me\Jane Doe%'s files\rebuttal);`. A bare apostrophe leaves SAS waiting
+for a closing quote.
 
 ---
 
@@ -424,3 +431,23 @@ Every F, p, partial η² and estimate quoted in the Results comes from `results_
 holds one row per effect per model with both corrected p-values attached. `results_cc.xlsx` is its
 complete-case counterpart.
 
+---
+
+## 8. Data availability
+
+This repository contains the analysis code only. Due to the sensitive nature of the health data,
+ethical approval conditions and the EU General Data Protection Regulation (GDPR), raw data are not
+publicly available. Pseudonymized data and analysis outputs are available to qualified researchers
+for non-commercial research under a data transfer agreement with KU Leuven
+(contact: [boushra.dalile@kuleuven.be](mailto:boushra.dalile@kuleuven.be)).
+
+---
+
+## 9. License and citation
+
+The code is released under the [MIT License](LICENSE), © 2026 KU Leuven. The `%mixed_effectsize`
+macro it depends on is part of LaBGAScore (GPL-3.0) and is not distributed here.
+
+If you use this code, please cite the article above. Citation metadata for the code itself are in
+[`CITATION.cff`](CITATION.cff); GitHub shows them under **Cite this repository**. Each release is
+archived on Zenodo with a DOI.

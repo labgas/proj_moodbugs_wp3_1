@@ -18,11 +18,17 @@
 
 ods listing gpath="%sysfunc(pathname(work))";
 
-%let dir = C:\Users\u0149675\OneDrive - KU Leuven\proj-MoodBugs - Boushra Dalile%str(%')s files\Experiments\WP3\WP3.1\Manuscript\rebuttal;
+/*---------------------------------------------------------------------*/
+/* PATHS - edit for your machine (see README, section 6)               */
+/*   root = folder that holds data\ (inputs and outputs) and figures\  */
+/*   Write an apostrophe in a path as %' inside %str(), for example:   */
+/*   %let root = %str(C:\Users\me\Jane Doe%'s files\rebuttal);         */
+/*---------------------------------------------------------------------*/
+%let root = %str(C:\path\to\rebuttal);
 %let resfile = results_all.xlsx;               /* input: results from analyses.sas      */
 %let docfile = Supplementary_tables_new_SASdraft.docx;  /* output Word file (SAS draft; never the edited Supplementary_tables_new.docx) */
 
-proc import datafile="&dir\data\&resfile" out=res dbms=xlsx replace;
+proc import datafile="&root\data\&resfile" out=res dbms=xlsx replace;
     sheet="results";
     getnames=yes;
 run;
@@ -213,7 +219,7 @@ run;
 options nodate nonumber orientation=landscape;
 ods escapechar = '^';
 title; footnote;
-ods word file="&dir\&docfile";
+ods word file="&root\&docfile";
 
 %let mdl = Fixed-effect estimates from linear mixed-effects models (Kenward-Roger df) adjusted for cohort, age and BMI;
 

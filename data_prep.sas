@@ -74,13 +74,21 @@
 
 
 /*---- 0. SETUP ----*/
+/*---------------------------------------------------------------------*/
+/* PATHS - edit for your machine (see README, section 6)               */
+/*   root = folder that holds data\ (inputs and outputs) and figures\  */
+/*   Write an apostrophe in a path as %' inside %str(), for example:   */
+/*   %let root = %str(C:\Users\me\Jane Doe%'s files\rebuttal);         */
+/*---------------------------------------------------------------------*/
+%let root = %str(C:\path\to\rebuttal);
+
 /* send automatic plots (Box-Cox, histograms, residual plots) to the temporary WORK folder, not OneDrive */
 ods listing gpath="%sysfunc(pathname(work))";
 
 /*---- 1. DATA IMPORT AND CLEANING ----*/
 
 /* Import the imputed masterfile (output of imputation.sas) */
-proc import datafile="C:\Users\u0149675\OneDrive - KU Leuven\proj-MoodBugs - Boushra Dalile's files\Experiments\WP3\WP3.1\Manuscript\rebuttal\data\masterfile_imputed.xlsx"
+proc import datafile="&root\data\masterfile_imputed.xlsx"
 	out= masterfile
 	dbms=xlsx
 	replace;
@@ -1141,25 +1149,25 @@ run;
   bc_std_masterfile, bc_AUC_car, bc_AUC_mast, bc_questionnaires
 -----------------------------------------------------------*/
 proc export data=bc_std_masterfile
-    outfile="C:\Users\u0149675\OneDrive - KU Leuven\proj-MoodBugs - Boushra Dalile's files\Experiments\WP3\WP3.1\Manuscript\rebuttal\data\bc_std_masterfile.xlsx"
+    outfile="&root\data\bc_std_masterfile.xlsx"
     dbms=xlsx
     replace;
 run;
 
 proc export data=bc_AUC_car
-    outfile="C:\Users\u0149675\OneDrive - KU Leuven\proj-MoodBugs - Boushra Dalile's files\Experiments\WP3\WP3.1\Manuscript\rebuttal\data\bc_AUC_car.xlsx"
+    outfile="&root\data\bc_AUC_car.xlsx"
     dbms=xlsx
     replace;
 run;
 
 proc export data=bc_AUC_mast
-    outfile="C:\Users\u0149675\OneDrive - KU Leuven\proj-MoodBugs - Boushra Dalile's files\Experiments\WP3\WP3.1\Manuscript\rebuttal\data\bc_AUC_mast.xlsx"
+    outfile="&root\data\bc_AUC_mast.xlsx"
     dbms=xlsx
     replace;
 run;
 
 proc export data=bc_questionnaires
-    outfile="C:\Users\u0149675\OneDrive - KU Leuven\proj-MoodBugs - Boushra Dalile's files\Experiments\WP3\WP3.1\Manuscript\rebuttal\data\bc_questionnaires.xlsx"
+    outfile="&root\data\bc_questionnaires.xlsx"
     dbms=xlsx
     replace;
 run;
