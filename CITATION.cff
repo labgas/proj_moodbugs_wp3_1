@@ -18,7 +18,14 @@ authors:
     affiliation: "Laboratory for Brain-Gut Axis Studies (LaBGAS), TARGID, KU Leuven"
 version: 1.0.0
 date-released: "2026-12-14"
-# doi: 10.5281/zenodo.XXXXXXX # add Zenodo DOI after archiving the release
+doi: 10.5281/zenodo.25202282
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25202282
+    description: Concept DOI for all versions (resolves to the latest release)
+  - type: doi
+    value: 10.5281/zenodo.25202283
+    description: DOI of version 1.0.0
 license: MIT
 repository-code: "https://github.com/labgas/proj_moodbugs_wp3_1"
 keywords:

@@ -1,5 +1,7 @@
 # MoodBugs WP3.1 — analysis code
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25202282.svg)](https://doi.org/10.5281/zenodo.25202282)
+
 **Manuscript:** *Inter-Individual Differences in Multi-Modal Stress Responses are associated with Circulating Short-Chain Fatty Acids and Gut Microbial Genera in Healthy Men*
 **Journal:** Translational Psychiatry (manuscript 2026TP002569), revised submission
 **Author:** Annalena Fuchs, KU Leuven — Laboratory for Brain-Gut Axis Studies (LaBGAS)
@@ -450,4 +452,6 @@ macro it depends on is part of LaBGAScore (GPL-3.0) and is not distributed here.
 
 If you use this code, please cite the article above. Citation metadata for the code itself are in
 [`CITATION.cff`](CITATION.cff); GitHub shows them under **Cite this repository**. Each release is
-archived on Zenodo with a DOI.
+archived on Zenodo: [10.5281/zenodo.25202282](https://doi.org/10.5281/zenodo.25202282) for all
+versions, [10.5281/zenodo.25202283](https://doi.org/10.5281/zenodo.25202283) for v1.0.0, the
+version that produced the published results.
