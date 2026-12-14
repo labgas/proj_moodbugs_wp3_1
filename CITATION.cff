@@ -1,0 +1,64 @@
+cff-version: 1.2.0
+message: >-
+  If you use this code, please cite the associated article (preferred-citation)
+  and, where relevant, the archived software release.
+type: software
+title: "MoodBugs WP3.1 — analysis code"
+abstract: >-
+  SAS 9.4 analysis pipeline (multiple imputation, data preparation, linear mixed
+  models, multiple-testing correction, tables and figures) for the article
+  "Inter-Individual Differences in Multi-Modal Stress Responses are associated
+  with Circulating Short-Chain Fatty Acids and Gut Microbial Genera in Healthy
+  Men". Includes main (imputed) and complete-case analyses of pooled data from
+  three cohorts of healthy men (NCT03688854, NCT04522258, NCT04722549).
+authors:
+  - family-names: Fuchs
+    given-names: Annalena
+    email: annalena.fuchs@kuleuven.be
+    affiliation: "Laboratory for Brain-Gut Axis Studies (LaBGAS), TARGID, KU Leuven"
+version: 1.0.0
+date-released: "2026-12-14"
+# doi: 10.5281/zenodo.XXXXXXX # add Zenodo DOI after archiving the release
+license: MIT
+repository-code: "https://github.com/labgas/proj_moodbugs_wp3_1"
+keywords:
+  - gut microbiota
+  - short-chain fatty acids
+  - stress
+  - cortisol
+  - HPA axis
+  - Maastricht Acute Stress Test
+  - SAS
+preferred-citation:
+  type: article
+  title: >-
+    Inter-Individual Differences in Multi-Modal Stress Responses are associated
+    with Circulating Short-Chain Fatty Acids and Gut Microbial Genera in Healthy
+    Men
+  journal: Translational Psychiatry
+  status: submitted   # change to in-press / remove once published; add doi, year, volume
+  authors:
+    - family-names: Fuchs
+      given-names: Annalena
+      affiliation: "Laboratory for Brain-Gut Axis Studies (LaBGAS), TARGID, KU Leuven; Leuven Brain Institute, KU Leuven"
+    - family-names: Proost
+      given-names: Sebastian
+      affiliation: "Laboratory of Molecular Bacteriology, Rega Institute, KU Leuven; Center for Microbiology, VIB-KU Leuven"
+    - family-names: Clevers
+      given-names: Egbert
+      affiliation: "De Datastrateeg (The Data Strategist), Duiven, the Netherlands"
+    - family-names: Derrien
+      given-names: Muriel
+      affiliation: "Laboratory of Molecular Bacteriology, Rega Institute, KU Leuven; Center for Microbiology, VIB-KU Leuven"
+    - family-names: Raes
+      given-names: Jeroen
+      affiliation: "Laboratory of Molecular Bacteriology, Rega Institute, KU Leuven; Center for Microbiology, VIB-KU Leuven"
+    - family-names: Verbeke
+      given-names: Kristin
+      affiliation: "Laboratory of Digestion and Absorption (DigaLab), TARGID, KU Leuven"
+    - family-names: Van Oudenhove
+      given-names: Lukas
+      affiliation: "Laboratory for Brain-Gut Axis Studies (LaBGAS), TARGID, KU Leuven; Leuven Brain Institute, KU Leuven"
+    - family-names: Dalile
+      given-names: Boushra
+      affiliation: "Laboratory for Brain-Gut Axis Studies (LaBGAS), TARGID, KU Leuven; Leuven Brain Institute, KU Leuven; Brain Research on Affective Mechanisms (BRAMLab), KU Leuven"
